@@ -24,6 +24,30 @@
           "value": "这一存在性命题与定理 18(1) 合起来，将刻画哪些域上的每个正维完备演化代数都含有非零幂等元。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one is excluded by 1 < finrank, zero or infinite degree cannot satisfy the finite-dimensional odd-degree premise. Odd degree implies at least three. Positive n excludes the zero vector space as a witness. A one-dimensional perfect evolution algebra has a nonzero idempotent, so the existential witness if it exists has dimension at least two. Purely inseparable odd extensions alone do not meet the separability assumption.",
+        "correspondence": {
+          "conclusion": "There exist n>0, a K-vector space with a basis indexed by Fin n, and a commutative bilinear multiplication satisfying mixed-product vanishing and perfection, with every element satisfying mu x x = x necessarily equal to zero. Bilinearity makes zero an idempotent. No associativity, algebra unit, prescribed dimension, perfectness of the base field or characteristic restriction is imposed.",
+          "correspondence": "The implication wishpool_target_prop unfolds to the preceding two definitions. Every natural basis of the finite-dimensional witness admits numbering by Fin n. For same-universe carriers the finite field extension and finite-dimensional algebra can be transported along linear equivalences to Fin d -> K and Fin n -> K, so the common universe does not restrict the mathematical scope. The two equivalent descriptions of perfection follow from bilinearity and mixed-product vanishing.",
+          "definitions": "Section 1.1, p. 3 defines an evolution algebra by a natural basis of pairwise zero products for distinct basis elements, perfection by A squared = A, equivalently invertibility of the structure matrix in finite dimension, and idempotents by the quadratic equations (1). The target uses a Module.Basis (Fin n) K V, a curried bilinear product, symmetry, the mixed basis vanishing property and span of all products equal to top.",
+          "hypotheses": "The quantifier ranges over fields of every characteristic. A field L with an Algebra K L instance supplies an extension because the field homomorphism is injective. FiniteDimensional, Algebra.IsSeparable, odd finrank and strict degree greater than 1 are exactly the four conditions of the antecedent.",
+          "reviewer": "site-review-44SjYOR2p3CmZV9Yr24QhCR6adT3ifqVp3GUupXgBec",
+          "scope": "The full one-way statement of Conjecture 1 is encoded, independent of Question 11 which fixes n>=3 and asks for classification. The finite odd separable extension must exist, and the positive dimension implicit in the source excludes the trivial zero-dimensional algebra. The field characterization mentioned in the source motivation needs the absence of every nontrivial finite odd extension for Theorem 18(1), and the characteristic-two trureturing theorem covers only characteristic two.",
+          "source_statement": "arXiv:2610.22248v1, p. 27, Conjecture 1: If k has a finite separable extension of odd degree greater than 1, then for some n there is a perfect n-dimensional evolution k-algebra without non-zero idempotents. The frozen README Original statement faithfully renders this sentence in English and the registered Chinese translation has the same mathematical content."
+        },
+        "dependencies": "The frozen target imports Mathlib.FieldTheory.SeparableDegree and Mathlib.LinearAlgebra.FiniteDimensional.Defs in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. It elaborates locally with the existing cache. It defines a proposition using standard algebra, module, separability, dimension, basis and span constructions. The characteristic-two upstream theorem is a partial result, not a dependency of this target.",
+        "domains": "K ranges over arbitrary fields at universe u, L over finite-dimensional field extensions, and V over K-vector spaces with finite natural basis. In the theorem every finite extension or finite-dimensional witness has a same-universe carrier via a basis-coordinate equivalence. There is no characteristic, cardinality, or perfect-field restriction.",
+        "evidence": {
+          "audit_sha256": "1bb75b21d6d96bdac6a90aa0e55d31263f0e546d269fd38b3eae96773f94293f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d25a39b9a90402ba77e1d89e46234412d7fbadbbc0b7084f7e5095a13e52357a"
+        },
+        "nonvacuity": "For example Q has a separable cubic extension defined by t^3-t-1, so the premise holds and the paper constructs a dimension-two witness in Theorem 18(2). The algebra cannot be the zero algebra because its basis has positive cardinality, and the perfection condition excludes zero multiplication in positive dimension.",
+        "preparer": "site-publication-6a77a8c01afb338b91adf02515bd5a5702f35e2f",
+        "reviewer": "site-review-44SjYOR2p3CmZV9Yr24QhCR6adT3ifqVp3GUupXgBec",
+        "source_sha256": "f488d3b71a1567fee693d3b60ab143aa03822ce3a5cfc16a63696fc85c1d2228",
+        "target_digest": "c743ca7efd3f504ed4c021d6e22c17211ef242e8913cc1f9414cb08dfad5ef89"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "6a77a8c01afb338b91adf02515bd5a5702f35e2f",
         "sha256": "f488d3b71a1567fee693d3b60ab143aa03822ce3a5cfc16a63696fc85c1d2228"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c743ca7efd3f504ed4c021d6e22c17211ef242e8913cc1f9414cb08dfad5ef89"
     }
   }
