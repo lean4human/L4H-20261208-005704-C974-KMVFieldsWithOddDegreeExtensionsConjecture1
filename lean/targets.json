@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005704-C974-KMVFieldsWithOddDegreeExtensionsConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be any field. If $K$ admits a finite separable extension $L/K$ of odd degree $[L:K]>1$, then there exist an integer $n\\ge 1$ and a perfect $n$-dimensional evolution $K$-algebra whose only idempotent is zero.\n\nAn evolution $K$-algebra is a $K$-vector space with a commutative bilinear multiplication and a basis $e_1,\\ldots,e_n$ such that $e_i e_j=0$ for $i\\ne j$. It is perfect if the $K$-linear span of its products is the whole algebra. An idempotent satisfies $x^2=x$.",
+          "title": "Kaygorodov, Martín González and Viruel’s Conjecture 1 on Fields with Odd-Degree Extensions",
+          "value": "Together with Theorem 18(1), this existence statement would characterize the fields over which every positive-dimensional perfect evolution algebra has a nonzero idempotent."
+        },
+        "zh": {
+          "statement": "设 $K$ 为任意域。若 $K$ 存在一个有限可分扩张 $L/K$，且 $[L:K]>1$ 为奇数，则存在整数 $n\\ge 1$ 和一个 $n$ 维完备演化 $K$-代数，其唯一的幂等元是零元。\n\n演化 $K$-代数是带有交换双线性乘法的 $K$-向量空间，并有一组基 $e_1,\\ldots,e_n$，满足 $i\\ne j$ 时 $e_i e_j=0$。若所有乘积的 $K$-线性张成等于整个代数，则称该代数为完备。幂等元满足 $x^2=x$。",
+          "title": "Kaygorodov、Martín González 与 Viruel 关于具有奇数次扩张的域的猜想 1",
+          "value": "这一存在性命题与定理 18(1) 合起来，将刻画哪些域上的每个正维完备演化代数都含有非零幂等元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 1 (Fields with odd-degree extensions), p. 27",
+        "path": "README.md",
+        "prior_credit": "The survey proves the cubic-extension case in every characteristic in Theorem 18(2) and the converse via Theorem 18(1). The trureturing theorem CharTwoOddExtension.exists_perfect_evolution_algebra constructs a perfect evolution product on the trace kernel in characteristic two for every finite odd-degree extension of degree d > 1, in dimension d − 1, including imperfect base fields. Lyubich and Tsukerman's quotient construction in §3 excludes nonzero scalar eigenvectors for a commutative algebra. The natural basis and perfection of the characteristic-two evolution construction are supplied by trureturing.",
+        "revision": "6a77a8c01afb338b91adf02515bd5a5702f35e2f",
+        "sha256": "f488d3b71a1567fee693d3b60ab143aa03822ce3a5cfc16a63696fc85c1d2228"
+      },
+      "state": "preparing",
+      "target_digest": "c743ca7efd3f504ed4c021d6e22c17211ef242e8913cc1f9414cb08dfad5ef89"
+    }
+  }
 }
