@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Algebraically closed fields and real closed fields without odd-degree extensions satisfy the implication vacuously, as intended.",
+      "clause": "arbitrary-field",
+      "conclusion": "The implication requires an evolution-algebra witness for every K satisfying the antecedent.",
+      "definitions": "The Field typeclass supplies exactly the field structure used by the subsequent definitions.",
+      "dependencies": "Mathlib field structures and universe-polymorphic type quantification provide the stated domain.",
+      "hypotheses": "There is no restriction on characteristic or on the field being finite, infinite or perfect.",
+      "nonvacuity": "Fields with cubic extensions, for instance the rationals, genuinely satisfy the antecedent.",
+      "quantifiers": "A universal quantifier covers every field K at the universe parameter u.",
+      "scope_and_credit": "The unrestricted field quantifier matches Conjecture 1, in contrast with the characteristic-two hypothesis in the trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one and even degrees are excluded. Purely inseparable nontrivial odd-degree extensions are insufficient for the premise.",
+      "clause": "extension",
+      "conclusion": "Existence of one such extension is the premise of the implication and the conclusion is independent of its choice.",
+      "definitions": "An Algebra K L between fields is an injective field extension and Module.finrank K L is its degree in the finite-dimensional case.",
+      "dependencies": "FiniteDimensional, Algebra.IsSeparable and Module.finrank come from the pinned Mathlib environment. Finite field extensions admit equivalent same-universe coordinate carriers.",
+      "hypotheses": "All four hypotheses are explicit: finite-dimensionality, separability, odd degree and degree greater than one.",
+      "nonvacuity": "A separable irreducible cubic polynomial, such as t^3-t-1 over Q, yields an extension with all the required conditions.",
+      "quantifiers": "For each K there must exist an L with field and algebra structures, followed by the four conjunctive conditions.",
+      "scope_and_credit": "The source assumes separability. The original cubic case includes inseparable cubics, and in characteristic two all finite odd-degree extensions are automatically separable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional vector space is excluded, which would otherwise make the conjecture automatic. Dimension one cannot meet the remaining conditions.",
+      "clause": "positive-dimension",
+      "conclusion": "The basis, multiplication and associated structure give an algebra of dimension exactly n, with n chosen existentially.",
+      "definitions": "The natural-number cardinality of Fin n is the dimension of a vector space with the provided basis.",
+      "dependencies": "Module.Basis and the explicit additive group and module instances encode the underlying vector space.",
+      "hypotheses": "The condition 0 < n requires a nontrivial finite-dimensional witness within the intended source convention.",
+      "nonvacuity": "A positive-dimensional basis ensures there are nonzero vectors, so the idempotent condition has substantive content.",
+      "quantifiers": "The existential dimension n and carrier V follow the universal field and its extension premise.",
+      "scope_and_credit": "Conjecture 1 asks for some dimension. The fixed-dimension classification in Question 11 is a separate problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Products of a basis vector with itself are unrestricted by the mixed-product condition and are governed by perfection and idempotence.",
+      "clause": "evolution-structure",
+      "conclusion": "The multiplication thus satisfies the evolution property of Section 1.1, with the chosen basis witnessing the property.",
+      "definitions": "The curried K-linear map into K-linear maps is a bilinear multiplication. Its symmetry and natural basis give precisely the evolution algebra definition.",
+      "dependencies": "Mathlib linear maps and the basis structure express bilinearity and natural basis without imposing associative algebra structure.",
+      "hypotheses": "The basis is part of the existential witness, and the target explicitly imposes commutativity and zero mixed products.",
+      "nonvacuity": "The product must also be perfect, so choosing all basis squares zero is impossible in positive dimension.",
+      "quantifiers": "Symmetry holds for all x,y in the witness carrier and mixed products vanish for every pair of different basis indices.",
+      "scope_and_credit": "This natural-basis condition is essential: the commutative quotient algebra of Lyubich and Tsukerman supplies a precursor but their quotient argument alone does not establish the evolution property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero multiplication in positive dimension gives bottom span instead of top, and therefore cannot be used as a witness.",
+      "clause": "perfection",
+      "conclusion": "In finite dimension the span equality is equivalent to invertibility of the structure matrix as in Section 1.1.",
+      "definitions": "The source convention A squared = A denotes the linear span of pairwise products, exactly the Lean Submodule.span equality.",
+      "dependencies": "The top submodule is the entire vector space, and Mathlib span gives the linear span of all pair products.",
+      "hypotheses": "This is a required conjunct for the existential witness. The natural basis implies that the basis squares generate the same span.",
+      "nonvacuity": "Perfection ensures the absence of nonzero idempotents cannot be achieved merely by taking a trivial product.",
+      "quantifiers": "The set of products ranges over all pairs of elements of the witness carrier.",
+      "scope_and_credit": "The characteristic-two construction proves perfection by independence of squared basis vectors in the separable extension, which applies even over imperfect base fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is allowed and unavoidable. Nonzero idempotents over larger fields do not contradict the target.",
+      "clause": "idempotents",
+      "conclusion": "The required witness has no nonzero idempotent over K, without needing absence of such points after extension of scalars.",
+      "definitions": "The equation mu x x = x is precisely x squared equals x, the definition of an idempotent.",
+      "dependencies": "The conclusion uses only the witness multiplication and vector-space zero. The characteristic-two adapter specializes the upstream scalar eigenvector property to a=1.",
+      "hypotheses": "Bilinearity makes zero satisfy this equation, so excluding all other solutions is equivalent to the source requirement.",
+      "nonvacuity": "Positive dimension and perfection rule out trivial examples. The source theorem 18(2) yields a genuine example in dimension two.",
+      "quantifiers": "Every element x of the witness vector space is subject to the idempotence implication.",
+      "scope_and_credit": "The full conjecture is open in the checked sources outside established cases. Theorem 18(1) excludes every nontrivial odd finite extension and provides the converse on perfect fields and in characteristic two; the broader frozen motivation has to be read with this restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d25a39b9a90402ba77e1d89e46234412d7fbadbbc0b7084f7e5095a13e52357a",
+  "repository": "lean4human/L4H-20261208-005704-C974-KMVFieldsWithOddDegreeExtensionsConjecture1",
+  "reviewer_operation": "site-review-44SjYOR2p3CmZV9Yr24QhCR6adT3ifqVp3GUupXgBec",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently read arXiv:2610.22248v1 section 2.3, p. 27 and the definitions and conventions in section 1.1, p. 3, as well as Theorem 18 on p. 16 and Question 11 on p. 22. The complete mathematical demand is the implication from an arbitrary field having a nontrivial finite separable odd-degree extension to existence of a positive-dimensional perfect evolution algebra with no nonzero idempotent. The six anchored clauses cover the field, premise, existential positive dimension, evolution basis and bilinearity, perfection and idempotents. Both bilingual statement and assumptions correspond to these clauses. The positive dimension is forced by the nontrivial mathematical intent and by Theorem 18(1). The frozen source motivation repeats the paper’s blanket field-characterization remark; the precise converse requires ruling out all nontrivial finite odd-degree extensions, and it takes the stated separable formulation on perfect fields and in characteristic two. The updated management revision 2 has the corrected reference locator and the review readings give precise credit. No mathematically substantive clause of the conjecture is omitted.",
+  "source_digest": "f488d3b71a1567fee693d3b60ab143aa03822ce3a5cfc16a63696fc85c1d2228",
+  "target_id": "proposition"
+}
